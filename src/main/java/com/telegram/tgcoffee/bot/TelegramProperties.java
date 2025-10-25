@@ -10,7 +10,6 @@ import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 @ConfigurationProperties("telegram-bot")
 @Getter
 @Setter
-@EnableJpaAuditing
 public class TelegramProperties {
     private String token;
     private String path;

@@ -32,4 +32,14 @@ public class KeyboardFactory {
         keyboardMarkup.setKeyboard(keyboard);
         return keyboardMarkup;
     }
+
+    public InlineKeyboardMarkup getUrlKeyboard(String text, String url) {
+        InlineKeyboardButton btn = InlineKeyboardButton.builder()
+                .text(text)     // НЕ пустой!
+                .url(url)       // ТОЛЬКО url, БЕЗ callbackData
+                .build();
+
+        List<List<InlineKeyboardButton>> rows = List.of(List.of(btn));
+        return InlineKeyboardMarkup.builder().keyboard(rows).build();
+    }
 }

@@ -1,9 +1,10 @@
 package com.telegram.tgcoffee.entity;
 
 
+import com.telegram.tgcoffee.entity.enums.UserState;
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.data.annotation.CreatedDate;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -19,17 +20,20 @@ import java.time.LocalDateTime;
 public class User {
     @Id
     private Long chatId;
-    @Column(unique = true)
+    @Column(unique = true, nullable = false, updatable = false)
     private String username;
+
     private String firstName;
-    @CreatedDate
+    @Enumerated(EnumType.STRING)
+
+    private UserState userState;
+    @Column(nullable = true)
+    private Boolean consentMarketing;
+    @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private LocalDateTime atCreationDate;
 
-
-    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private UserState userState;
-
+    private Boolean isAdmin = false;
 
 }

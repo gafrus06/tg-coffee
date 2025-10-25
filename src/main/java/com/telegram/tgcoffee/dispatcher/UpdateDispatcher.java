@@ -5,6 +5,7 @@ import com.telegram.tgcoffee.handler.CallbackHandler;
 import com.telegram.tgcoffee.handler.CommandHandler;
 import com.telegram.tgcoffee.handler.MessageHandler;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
 import org.telegram.telegrambots.meta.api.objects.Message;
@@ -12,6 +13,7 @@ import org.telegram.telegrambots.meta.api.objects.Update;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class UpdateDispatcher {
     private final CommandHandler commandHandler;
     private final CallbackHandler callbackHandler;
@@ -27,6 +29,7 @@ public class UpdateDispatcher {
             Message message = update.getMessage();
             if(message.hasText()){
                 if(message.getText().charAt(0) == '/'){
+
                     return commandHandler.answer(message, coffeeBot);
                 }
             }

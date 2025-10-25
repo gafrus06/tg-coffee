@@ -1,6 +1,6 @@
 package com.telegram.tgcoffee.proxy;
 
-import com.telegram.tgcoffee.entity.UserState;
+import com.telegram.tgcoffee.entity.enums.UserState;
 import com.telegram.tgcoffee.repository.UserRepository;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -50,10 +50,9 @@ public class UserCreation {
         com.telegram.tgcoffee.entity.User newUser =
                 com.telegram.tgcoffee.entity.User.builder()
                         .chatId(telegramUser.getId())
-                        .firstName(telegramUser.getFirstName())
                         .username(telegramUser.getUserName())
                         .userState(UserState.NONE)
-
+                        .isAdmin(false)
                         .build();
         userRepository.save(newUser);
         return joinPoint.proceed();

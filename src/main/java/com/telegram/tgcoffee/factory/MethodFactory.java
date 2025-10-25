@@ -1,13 +1,13 @@
 package com.telegram.tgcoffee.factory;
 
-import org.jvnet.hk2.annotations.Service;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.AnswerCallbackQuery;
-import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
+import org.telegram.telegrambots.meta.api.methods.send.SendSticker;
 import org.telegram.telegrambots.meta.api.methods.updatingmessages.DeleteMessage;
+import org.telegram.telegrambots.meta.api.methods.updatingmessages.EditMessageReplyMarkup;
 import org.telegram.telegrambots.meta.api.methods.updatingmessages.EditMessageText;
-import org.telegram.telegrambots.meta.api.objects.Message;
+import org.telegram.telegrambots.meta.api.objects.InputFile;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.ReplyKeyboard;
 
@@ -46,6 +46,19 @@ public class MethodFactory {
         return AnswerCallbackQuery.builder()
                 .callbackQueryId(callbackQueryId)
                 .text(text)
+                .build();
+    }
+    public EditMessageReplyMarkup getRemoveKeyboard(Long chatId,  Integer messageId)  {
+        return EditMessageReplyMarkup.builder()
+                .chatId(chatId)
+                .messageId(messageId)
+                .replyMarkup(null)
+                .build();
+    }
+    public SendSticker getSendStickerByFileId(Long chatId, String fileId) {
+        return SendSticker.builder()
+                .chatId(chatId)
+                .sticker(new InputFile(fileId))
                 .build();
     }
 }

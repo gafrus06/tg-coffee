@@ -45,7 +45,7 @@ public class CoffeeBot extends TelegramWebhookBot {
 
     @Override
     public String getBotPath() {
-        return "update";
+        return "/update";
     }
 
     @Override
